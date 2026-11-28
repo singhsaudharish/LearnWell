@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
+import { courses as localCourses, type Course } from "@/data/courses";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 
@@ -28,18 +29,7 @@ import {
   X,
 } from "lucide-react";
 
-interface Course {
-  _id: string;
-  title: string;
-  description: string;
-  instructor: string;
-  category: string;
-  level: string;
-  duration: string;
-  price: number;
-  rating: number;
-  image?: string;
-}
+
 
 const levelColors: Record<string, string> = {
   Beginner: "bg-green-100 text-green-700",
@@ -54,8 +44,7 @@ const Courses = () => {
   const { toast } = useToast();
   const { user } = useAuth();
 
-  const [courses, setCourses] = useState<Course[]>([]);
-  const [loadingCourses, setLoadingCourses] = useState(true);
+  const [courses] = useState<Course[]>(localCourses);
 
   const [enrolledIds, setEnrolledIds] = useState<Set<string>>(new Set());
   const [enrollingId, setEnrollingId] = useState<string | null>(null);
@@ -65,23 +54,7 @@ const Courses = () => {
   const [level, setLevel] = useState("All");
   const [maxPrice, setMaxPrice] = useState(1000);
 
-  useEffect(() => {
-    const fetchCourses = async () => {
-      try {
-        const res = await axios.get(
-          "http://localhost:5000/api/courses"
-        );
-
-        setCourses(res.data);
-      } catch (err) {
-        console.error(err);
-      } finally {
-        setLoadingCourses(false);
-      }
-    };
-
-    fetchCourses();
-  }, []);
+  
 
   useEffect(() => {
     const fetchEnrollments = async () => {
@@ -343,15 +316,7 @@ const Courses = () => {
 
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
 
-          {loadingCourses ? (
-
-            <div className="col-span-full flex justify-center py-20">
-
-              <Loader2 className="h-8 w-8 animate-spin text-primary" />
-
-            </div>
-
-          ) : filtered.length === 0 ? (
+          {filtered.length === 0 ? (
 
             <div className="col-span-full text-center py-20">
 
@@ -421,10 +386,40 @@ const Courses = () => {
                       </span>
                     </div>
 
-                    <div className="mt-5 flex items-center justify-between">
-                      <span className="text-2xl font-bold">
-                        ${course.price}
-                      </span>
+                    
+<div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+  <span className="text-2xl font-bold">
+    {course.price === 0 ? "Free" : `$${course.price}`}
+  </span>
+
+  <div className="flex flex-wrap gap-2">
+    <Button
+      variant="outline"
+      onClick={() => navigate(`/courses/${course._id}`)}
+    >
+      View Course
+      <ArrowRight className="ml-2 h-4 w-4" />
+    </Button>
+
+    {enrolled ? (
+      <Button disabled variant="secondary">
+        <Check className="mr-1 h-4 w-4" />
+        Enrolled
+      </Button>
+    ) : (
+      <Button
+        onClick={() => handleEnroll(course._id)}
+        disabled={enrollingId === course._id}
+      >
+        {enrollingId === course._id && (
+          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+        )}
+        Enroll
+      </Button>
+    )}
+  </div>
+</div>
+
 
                       {enrolled ? (
                         <Button disabled variant="secondary">
@@ -447,7 +442,7 @@ const Courses = () => {
                       )}
                     </div>
                   </div>
-                </div>
+                
               );
             })
           )}

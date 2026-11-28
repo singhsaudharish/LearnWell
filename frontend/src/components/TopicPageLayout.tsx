@@ -1,3 +1,4 @@
+import { Helmet } from "react-helmet-async";
 import { useState } from "react";
 import { BookOpen, Code2, Lightbulb, Clipboard, Check } from "lucide-react";
 import {
@@ -130,8 +131,25 @@ function ExerciseCard({
 }
 
 const TopicPageLayout = ({ topic }: TopicPageLayoutProps) => {
+  const pageUrl = `https://learn-well-rho.vercel.app${window.location.pathname}`;
   return (
-    <div className="container mx-auto max-w-6xl px-4 py-12">
+    <>
+      <Helmet>
+        <title>{topic.title} Tutorial | Learn Well</title>
+
+        <meta
+          name="description"
+          content={topic.description.slice(0, 155)}
+        />
+
+        <link rel="canonical" href={pageUrl} />
+
+        <meta property="og:title" content={`${topic.title} Tutorial | Learn Well`} />
+        <meta property="og:description" content={topic.description.slice(0, 155)} />
+        <meta property="og:url" content={pageUrl} />
+      </Helmet>
+
+      <div className="container mx-auto max-w-6xl px-4 py-12">
 
       {/* Header */}
 
@@ -293,8 +311,9 @@ const TopicPageLayout = ({ topic }: TopicPageLayoutProps) => {
           </section>
 
         )}
-
+    
     </div>
+    </>
   );
 };
 

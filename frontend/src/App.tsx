@@ -6,6 +6,7 @@ import {
   useLocation,
 } from "react-router-dom";
 
+import { HelmetProvider } from "react-helmet-async";
 import { Toaster as Sonner } from "./components/ui/sonner";
 import { Toaster } from "./components/ui/toaster";
 import { TooltipProvider } from "./components/ui/tooltip";
@@ -16,9 +17,17 @@ import Navbar from "./components/Navbar";
 import TopicsBar from "./components/TopicsBar";
 import Footer from "./components/Footer";
 
+
+import About from "./pages/About";
+import Contact from "./pages/Contact";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import Terms from "./pages/Terms";
+
+
 import Index from "./pages/Index";
 import Courses from "./pages/Courses";
 import CodingPage from "./pages/CodingPage";
+import CourseDetails from "./pages/CourseDetails";
 
 import Auth from "./pages/Auth";
 import Profile from "./pages/Profile";
@@ -69,7 +78,13 @@ function AppLayout() {
         <Route path="/courses" element={<Courses />} />
         <Route path="/auth" element={<Auth />} />
         <Route path="/topics/codingqa" element={<CodingPage />} />
-    
+         <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+        <Route path="/terms" element={<Terms />} />
+        <Route path="/courses" element={<Courses />} />
+        <Route path="/courses/:courseId" element={<CourseDetails />} />
+        
         
         <Route path="/profile" element={<Profile />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
@@ -116,11 +131,13 @@ export default function App() {
         <Toaster />
         <Sonner />
 
-        <BrowserRouter>
-          <AuthProvider>
-            <AppLayout />
-          </AuthProvider>
-        </BrowserRouter>
+        <HelmetProvider>
+  <BrowserRouter>
+    <AuthProvider>
+      <AppLayout />
+    </AuthProvider>
+  </BrowserRouter>
+</HelmetProvider>
 
       </TooltipProvider>
     </QueryClientProvider>
