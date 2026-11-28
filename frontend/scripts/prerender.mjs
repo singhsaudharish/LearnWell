@@ -1,5 +1,7 @@
 
 import { chromium } from "@playwright/test";
+import serverlessChromium from "@sparticuz/chromium";
+import { chromium as coreChromium } from "playwright-core";
 import { spawn } from "node:child_process";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -77,7 +79,15 @@ try {
     throw new Error("Vite preview server did not start on port 4173.");
   }
 
+  if (process.env.VERCEL) {
+  browser = await coreChromium.launch({
+    args: serverlessChromium.args,
+    executablePath: await serverlessChromium.executablePath(),
+    headless: true
+  });
+} else {
   browser = await chromium.launch({ headless: true });
+}
   const page = await browser.newPage();
 
   for (const route of routes) {
