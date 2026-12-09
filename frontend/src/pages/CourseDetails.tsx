@@ -13,6 +13,7 @@ import {
 
 import { courses } from "@/data/courses";
 import { Button } from "@/components/ui/button";
+import CodePlayground from "@/components/course/CodePlayground";
 
 const CourseDetails = () => {
   const { courseId } = useParams();
@@ -79,10 +80,11 @@ useEffect(() => {
     }
   };
 
-  const selectLesson = (moduleIndex: number, lessonIndex: number) => {
-    setActiveLesson({ moduleIndex, lessonIndex });
-  };
-
+ const selectLesson = (moduleIndex: number, lessonIndex: number) => {
+  setActiveLesson({ moduleIndex, lessonIndex });
+  setSelectedAnswer(null);
+  setQuizSubmitted(false);
+};
   return (
     <div className="container py-10 md:py-16">
       <Link
@@ -298,6 +300,19 @@ useEffect(() => {
             </div>
           )}
 
+          {lesson.example && (
+  <CodePlayground
+    code={lesson.example}
+    language={
+      course._id === "html-css-foundations"
+        ? "html-css"
+        : course._id === "javascript-fundamentals"
+          ? "javascript"
+          : "python"
+    }
+  />
+)}
+
           {lesson.exercise && (
             <div className="mt-8 rounded-xl border border-primary/20 bg-primary/5 p-5">
               <h3 className="font-bold">Practical Exercise</h3>
@@ -307,6 +322,83 @@ useEffect(() => {
             </div>
             
           )}
+
+          {lesson.quiz && (
+  <div className="mt-8 rounded-xl border border-primary/20 bg-card p-6">
+    <h3 className="mb-4 text-xl font-bold">
+      Knowledge Check
+    </h3>
+
+    <p className="mb-5 font-medium leading-7">
+      {lesson.quiz.question}
+    </p>
+
+    <div className="space-y-3">
+      {lesson.quiz.options.map((option, index) => (
+        <button
+          key={index}
+          type="button"
+          disabled={quizSubmitted}
+          onClick={() => setSelectedAnswer(index)}
+          aria-pressed={selectedAnswer === index}
+          className={`w-full rounded-lg border p-4 text-left transition ${
+            selectedAnswer === index
+              ? "border-primary bg-primary/10"
+              : "border-border hover:bg-muted"
+          } ${
+            quizSubmitted && index === lesson.quiz.correctAnswer
+              ? "border-green-500 bg-green-500/10"
+              : ""
+          } ${
+            quizSubmitted &&
+            selectedAnswer === index &&
+            selectedAnswer !== lesson.quiz.correctAnswer
+              ? "border-red-500 bg-red-500/10"
+              : ""
+          }`}
+        >
+          <span className="mr-3 font-semibold">
+            {String.fromCharCode(65 + index)}.
+          </span>
+          {option}
+        </button>
+      ))}
+    </div>
+
+    {!quizSubmitted ? (
+      <Button
+        className="mt-6"
+        disabled={selectedAnswer === null}
+        onClick={() => setQuizSubmitted(true)}
+      >
+        Submit Answer
+      </Button>
+    ) : (
+      <div className="mt-6 rounded-lg bg-muted p-4">
+        <p className="font-bold">
+          {selectedAnswer === lesson.quiz.correctAnswer
+            ? "Correct! Well done."
+            : "Not quite. Try reviewing the lesson."}
+        </p>
+
+        <p className="mt-3 text-sm leading-7 text-muted-foreground">
+          {lesson.quiz.explanation}
+        </p>
+
+        <Button
+          variant="outline"
+          className="mt-4"
+          onClick={() => {
+            setSelectedAnswer(null);
+            setQuizSubmitted(false);
+          }}
+        >
+          Try Again
+        </Button>
+      </div>
+    )}
+  </div>
+)}
 
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
             <Button
