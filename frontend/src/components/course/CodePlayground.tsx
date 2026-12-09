@@ -1,5 +1,4 @@
 
-
 import { useEffect, useMemo, useState } from "react";
 import { Play, RotateCcw, Code2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
