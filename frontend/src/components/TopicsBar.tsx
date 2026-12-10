@@ -16,6 +16,7 @@ const topics = [
   {label : "MongoDB", to: "/topics/mongodb" },
   { label : "Express.js", to: "/topics/expressjs" },
   { label : "TypeScript", to: "/topics/typescript" },
+  { label: "Machine Learning", to: "/topics/machine-learning" },
   {label : "Git", to: "/topics/git" },
   {label : "PHP", to: "/topics/php" },
  {label : "Pandas", to: "/topics/pandas" },

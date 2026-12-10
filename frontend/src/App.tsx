@@ -58,6 +58,7 @@ import NumpyPage from "./pages/topics/NumpyPage";
 import SeaBornPage from "./pages/topics/SeaBornPage";
 import ScikitLearnPage from "./pages/topics/ScikitLearnPage";
 import FlaskPage from "./pages/topics/FlaskPage";
+import MachineLearningPage from "./pages/topics/MachineLearningPage";
 
 
 const queryClient = new QueryClient();
@@ -115,7 +116,7 @@ function AppLayout() {
         <Route path="/topics/scikitlearn" element={<ScikitLearnPage />} />
         
         <Route path="/topics/flask" element={<FlaskPage />} />
-
+        <Route path="/topics/machine-learning" element={<MachineLearningPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
 

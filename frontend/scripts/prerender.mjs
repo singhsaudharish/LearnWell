@@ -39,9 +39,10 @@ const routes = [
   "/topics/typescript",
   "/topics/linux",
   "/topics/numpy",
-  "/topics/seaborn",
+   "/topics/seaborn",
   "/topics/scikitlearn",
-  "/topics/flask"
+  "/topics/flask",
+  "/topics/machine-learning"
 ];
 
 const npmCommand = process.platform === "win32" ? "npm.cmd" : "npm";

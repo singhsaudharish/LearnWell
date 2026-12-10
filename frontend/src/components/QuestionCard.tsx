@@ -122,12 +122,13 @@ const selectedCode = question.codeSolution.solutions.find(
         <button
             key={solution.language}
             onClick={() => setSelectedLanguage(solution.language)}
-            className={`px-4 py-2 rounded-md border transition
+            
+className={`px-4 py-2 rounded-md border transition ${
+    selectedLanguage === solution.language
+        ? "bg-blue-600 text-white"
+        : "bg-background hover:bg-muted"
+}`}
 
-                selectedLanguage === solution.language
-                    ? "bg-blue-600 text-white"
-                    : "bg-background hover:bg-muted"
-            }`}
         >
             {solution.language.toUpperCase()}
         </button>

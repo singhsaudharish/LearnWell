@@ -1,3 +1,4 @@
+import { Helmet } from "react-helmet-async";
 import { useState } from "react";
 
 import CodingSidebar from "@/components/CodingSidebar";
@@ -11,6 +12,7 @@ import { stack } from "@/data/coding/stack";
 import { queue } from "@/data/coding/queue";
 import { graph } from "@/data/coding/graph";
 import { dynamicProgramming } from "@/data/coding/dp";
+import { maths } from "@/data/coding/maths";
 
 import { CodingQuestion } from "@/types/coding";
 
@@ -55,6 +57,7 @@ const codingTopics = [
         name: "Dynamic Programming",
         questions: dynamicProgramming.questions,
     },
+    { name: "Maths", questions: maths.questions },
 ];
 
 
@@ -66,9 +69,40 @@ export default function CodingPage() {
         );
 
 
-    return (
+    
+return (
+    <>
+        <Helmet>
+            <title>Coding Questions and Solutions | Learn Well</title>
+
+            <meta
+                name="description"
+                content="Practice coding interview questions on arrays, strings, linked lists, stacks, queues, trees, graphs, and dynamic programming with explanations, examples, and solutions in multiple programming languages."
+            />
+
+            <link
+                rel="canonical"
+                href="https://learn-well-rho.vercel.app/topics/codingqa"
+            />
+
+            <meta
+                property="og:title"
+                content="Coding Questions and Solutions | Learn Well"
+            />
+
+            <meta
+                property="og:description"
+                content="Practice coding problems with step-by-step explanations, complexity analysis, and solutions in multiple programming languages."
+            />
+
+            <meta
+                property="og:url"
+                content="https://learn-well-rho.vercel.app/topics/codingqa"
+            />
+        </Helmet>
 
         <div className="flex h-screen overflow-hidden">
+
 
             {/* Sidebar */}
 
@@ -118,7 +152,8 @@ export default function CodingPage() {
 
             </main>
 
-        </div>
-
+                </div>
+    </>
     );
+    
 }
